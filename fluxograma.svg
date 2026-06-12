@@ -1,0 +1,151 @@
+<svg viewBox="0 0 1180 880" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="seta" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1180" height="880" fill="#ffffff"/>
+
+  <text x="590" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#0f172a">Fluxograma — Representação Externa de Dados (Protobuf · Avro · MessagePack)</text>
+  <text x="590" y="56" text-anchor="middle" font-size="13" fill="#475569">O que cada função faz, do objeto em memória ao arquivo e de volta</text>
+
+  <!-- POJOs -->
+  <rect x="240" y="76" width="700" height="86" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="590" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">POJOs do tutorial — Person e Address (pacote pojos)</text>
+  <text x="590" y="119" text-anchor="middle" font-size="12" fill="#334155">construtores: recriam os objetos na desserialização · getters: entregam os campos aos Writers</text>
+  <text x="590" y="137" text-anchor="middle" font-size="12" fill="#334155">toString(): formata os dados para a impressão final · Serializable: exigido só pela serialização nativa</text>
+  <text x="590" y="155" text-anchor="middle" font-size="11" font-style="italic" fill="#64748b">(os três formatos abaixo NÃO dependem de Serializable — convertem os campos via getters)</text>
+
+  <line x1="590" y1="162" x2="590" y2="186" stroke="#475569" stroke-width="1.5" marker-end="url(#seta)"/>
+
+  <!-- ===================== COLUNA PROTOBUF ===================== -->
+  <g>
+    <rect x="20" y="192" width="360" height="34" rx="8" fill="#2563eb"/>
+    <text x="200" y="214" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">PROTOCOL BUFFERS</text>
+
+    <!-- Main cria -->
+    <rect x="35" y="240" width="330" height="64" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="200" y="260" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">① ProtobufMain.main()</text>
+    <text x="200" y="277" text-anchor="middle" font-size="11.5" fill="#1e3a8a">Monta o Person de teste (com Address)</text>
+    <text x="200" y="292" text-anchor="middle" font-size="11.5" fill="#1e3a8a">e coordena: escreve → lê → imprime</text>
+
+    <line x1="200" y1="304" x2="200" y2="330" stroke="#475569" stroke-width="1.5" marker-end="url(#seta)"/>
+    <text x="208" y="322" font-size="10.5" fill="#475569">write(person, arquivo)</text>
+
+    <!-- Writer -->
+    <rect x="35" y="334" width="330" height="104" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="200" y="354" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">② ProtobufWriter.write()</text>
+    <text x="200" y="372" text-anchor="middle" font-size="11.5" fill="#1e3a8a">Converte o POJO em mensagem Protobuf</text>
+    <text x="200" y="387" text-anchor="middle" font-size="11.5" fill="#1e3a8a">usando os builders de PersonProtos</text>
+    <text x="200" y="402" text-anchor="middle" font-size="11.5" fill="#1e3a8a">(classe gerada pelo protoc do person.proto)</text>
+    <text x="200" y="420" text-anchor="middle" font-size="11.5" fill="#1e3a8a">e grava o binário no arquivo: writeTo()</text>
+
+    <line x1="200" y1="438" x2="200" y2="464" stroke="#475569" stroke-width="1.5" marker-end="url(#seta)"/>
+
+    <!-- Arquivo -->
+    <path d="M 95 468 h 195 l 15 15 v 37 h -210 z" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="200" y="490" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">person.protobuf</text>
+    <text x="200" y="507" text-anchor="middle" font-size="11" fill="#1e40af">93 bytes — só os dados (tags + valores)</text>
+
+    <line x1="200" y1="524" x2="200" y2="550" stroke="#475569" stroke-width="1.5" marker-end="url(#seta)"/>
+    <text x="208" y="542" font-size="10.5" fill="#475569">read(arquivo)</text>
+
+    <!-- Reader -->
+    <rect x="35" y="554" width="330" height="104" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="200" y="574" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">③ ProtobufReader.read()</text>
+    <text x="200" y="592" text-anchor="middle" font-size="11.5" fill="#1e3a8a">parseFrom() decodifica os bytes e</text>
+    <text x="200" y="607" text-anchor="middle" font-size="11.5" fill="#1e3a8a">devolve a mensagem PersonProtos.Person;</text>
+    <text x="200" y="622" text-anchor="middle" font-size="11.5" fill="#1e3a8a">os construtores de Person e Address</text>
+    <text x="200" y="637" text-anchor="middle" font-size="11.5" fill="#1e3a8a">recriam o POJO original</text>
+  </g>
+
+  <!-- ===================== COLUNA AVRO ===================== -->
+  <g>
+    <rect x="410" y="192" width="360" height="34" rx="8" fill="#c2410c"/>
+    <text x="590" y="214" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">APACHE AVRO</text>
+
+    <rect x="425" y="240" width="330" height="64" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="590" y="260" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7c2d12">① AvroMain.main()</text>
+    <text x="590" y="277" text-anchor="middle" font-size="11.5" fill="#7c2d12">Monta o Person de teste (com Address)</text>
+    <text x="590" y="292" text-anchor="middle" font-size="11.5" fill="#7c2d12">e coordena: escreve → lê → imprime</text>
+
+    <line x1="590" y1="304" x2="590" y2="330" stroke="#475569" stroke-width="1.5" marker-end="url(#seta)"/>
+    <text x="598" y="322" font-size="10.5" fill="#475569">write(person, arquivo)</text>
+
+    <rect x="425" y="334" width="330" height="104" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="590" y="354" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7c2d12">② AvroWriter.write()</text>
+    <text x="590" y="372" text-anchor="middle" font-size="11.5" fill="#7c2d12">Carrega o esquema person.avsc, copia os</text>
+    <text x="590" y="387" text-anchor="middle" font-size="11.5" fill="#7c2d12">campos do POJO para um GenericRecord</text>
+    <text x="590" y="402" text-anchor="middle" font-size="11.5" fill="#7c2d12">e grava com DataFileWriter — o esquema</text>
+    <text x="590" y="420" text-anchor="middle" font-size="11.5" fill="#7c2d12">vai embutido no arquivo (autodescritivo)</text>
+
+    <line x1="590" y1="438" x2="590" y2="464" stroke="#475569" stroke-width="1.5" marker-end="url(#seta)"/>
+
+    <path d="M 485 468 h 195 l 15 15 v 37 h -210 z" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="590" y="490" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c2d12">person.avro</text>
+    <text x="590" y="507" text-anchor="middle" font-size="11" fill="#9a3412">738 bytes — esquema embutido + dados</text>
+
+    <line x1="590" y1="524" x2="590" y2="550" stroke="#475569" stroke-width="1.5" marker-end="url(#seta)"/>
+    <text x="598" y="542" font-size="10.5" fill="#475569">read(arquivo)</text>
+
+    <rect x="425" y="554" width="330" height="104" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="590" y="574" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7c2d12">③ AvroReader.read()</text>
+    <text x="590" y="592" text-anchor="middle" font-size="11.5" fill="#7c2d12">DataFileReader lê o esquema do próprio</text>
+    <text x="590" y="607" text-anchor="middle" font-size="11.5" fill="#7c2d12">arquivo (não precisa do .avsc), devolve o</text>
+    <text x="590" y="622" text-anchor="middle" font-size="11.5" fill="#7c2d12">GenericRecord e os construtores</text>
+    <text x="590" y="637" text-anchor="middle" font-size="11.5" fill="#7c2d12">recriam Person e Address</text>
+  </g>
+
+  <!-- ===================== COLUNA MESSAGEPACK ===================== -->
+  <g>
+    <rect x="800" y="192" width="360" height="34" rx="8" fill="#15803d"/>
+    <text x="980" y="214" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">MESSAGEPACK</text>
+
+    <rect x="815" y="240" width="330" height="64" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+    <text x="980" y="260" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">① MessagePackMain.main()</text>
+    <text x="980" y="277" text-anchor="middle" font-size="11.5" fill="#14532d">Monta o Person de teste (com Address)</text>
+    <text x="980" y="292" text-anchor="middle" font-size="11.5" fill="#14532d">e coordena: escreve → lê → imprime</text>
+
+    <line x1="980" y1="304" x2="980" y2="330" stroke="#475569" stroke-width="1.5" marker-end="url(#seta)"/>
+    <text x="988" y="322" font-size="10.5" fill="#475569">write(person, arquivo)</text>
+
+    <rect x="815" y="334" width="330" height="104" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+    <text x="980" y="354" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">② MessagePackWriter.write()</text>
+    <text x="980" y="372" text-anchor="middle" font-size="11.5" fill="#14532d">Empacota os campos um a um, em ordem</text>
+    <text x="980" y="387" text-anchor="middle" font-size="11.5" fill="#14532d">fixa (packString / packInt / packLong);</text>
+    <text x="980" y="402" text-anchor="middle" font-size="11.5" fill="#14532d">sem esquema e sem código gerado —</text>
+    <text x="980" y="420" text-anchor="middle" font-size="11.5" fill="#14532d">a data vira long (milissegundos)</text>
+
+    <line x1="980" y1="438" x2="980" y2="464" stroke="#475569" stroke-width="1.5" marker-end="url(#seta)"/>
+
+    <path d="M 875 468 h 195 l 15 15 v 37 h -210 z" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+    <text x="980" y="490" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">person.msgpack</text>
+    <text x="980" y="507" text-anchor="middle" font-size="11" fill="#166534">85 bytes — o menor (só valores)</text>
+
+    <line x1="980" y1="524" x2="980" y2="550" stroke="#475569" stroke-width="1.5" marker-end="url(#seta)"/>
+    <text x="988" y="542" font-size="10.5" fill="#475569">read(arquivo)</text>
+
+    <rect x="815" y="554" width="330" height="104" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+    <text x="980" y="574" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">③ MessagePackReader.read()</text>
+    <text x="980" y="592" text-anchor="middle" font-size="11.5" fill="#14532d">Desempacota os campos na MESMA</text>
+    <text x="980" y="607" text-anchor="middle" font-size="11.5" fill="#14532d">ordem da escrita (contrato implícito)</text>
+    <text x="980" y="622" text-anchor="middle" font-size="11.5" fill="#14532d">e os construtores recriam</text>
+    <text x="980" y="637" text-anchor="middle" font-size="11.5" fill="#14532d">Person e Address</text>
+  </g>
+
+  <!-- Convergência para impressão -->
+  <line x1="200" y1="658" x2="200" y2="700" stroke="#475569" stroke-width="1.5"/>
+  <line x1="590" y1="658" x2="590" y2="700" stroke="#475569" stroke-width="1.5"/>
+  <line x1="980" y1="658" x2="980" y2="700" stroke="#475569" stroke-width="1.5"/>
+  <line x1="200" y1="700" x2="980" y2="700" stroke="#475569" stroke-width="1.5"/>
+  <line x1="590" y1="700" x2="590" y2="722" stroke="#475569" stroke-width="1.5" marker-end="url(#seta)"/>
+
+  <rect x="320" y="726" width="540" height="74" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="590" y="749" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">④ Main imprime os dados recuperados</text>
+  <text x="590" y="768" text-anchor="middle" font-size="11.5" fill="#334155">System.out.println(person) e println(person.getAddress()) usam o toString()</text>
+  <text x="590" y="784" text-anchor="middle" font-size="11.5" fill="#334155">dos POJOs, comprovando que o objeto voltou ao estado original</text>
+
+  <text x="590" y="836" text-anchor="middle" font-size="11.5" fill="#64748b">Fluxo comum às três tecnologias: Main monta o objeto → Writer converte e grava → arquivo binário → Reader decodifica e reconstrói → Main imprime.</text>
+  <text x="590" y="854" text-anchor="middle" font-size="11.5" fill="#64748b">Muda apenas o "como converter": Protobuf usa classes geradas do .proto · Avro usa GenericRecord + esquema embutido · MessagePack empacota em ordem fixa.</text>
+</svg>
